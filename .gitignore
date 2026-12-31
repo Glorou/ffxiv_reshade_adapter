@@ -1,0 +1,11 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs/screenshot_to_clipboard.slnx
+/bin/x64/Debug
+/intermediate
+/src/.vs
+/lib/srell3_009
+/lib/Nomade040-nmd
+/src/defns.h
