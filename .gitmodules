@@ -1,0 +1,3 @@
+[submodule "lib/Nomade040-nmd"]
+	path = lib/Nomade040-nmd
+	url = https://github.com/gh-nomad/nmd.git

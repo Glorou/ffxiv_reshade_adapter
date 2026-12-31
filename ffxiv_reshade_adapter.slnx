@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="src/ffxiv_reshade_adapter.vcxproj" />
+  <Project Path="src/ffxiv_reshade_adapter.vcxproj" Id="fa7c3430-eb2d-448e-b802-0976890021c1" />
 </Solution>

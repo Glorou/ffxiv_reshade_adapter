@@ -2,10 +2,9 @@
 # This .gitignore file was automatically created by Microsoft(R) Visual Studio.
 ################################################################################
 
-/.vs/screenshot_to_clipboard.slnx
-/bin/x64/Debug
+
+/bin
 /intermediate
 /src/.vs
-/lib/Nomade040-nmd
-/src/defns.h
-/.vs/ffxiv_reshade_adapter.slnx/v18
+/.vs
+/.idea
