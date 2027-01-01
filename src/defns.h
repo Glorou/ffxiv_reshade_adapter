@@ -78,7 +78,11 @@ enum TextureFlags : unsigned __int32
 	TextureFlags_TextureNoSwizzle = 0x80000000,
 };
 
-
+struct Notifier {
+	void* vtbl;
+	void* prev;
+	void* next;
+};
 
 
 struct Texture {
@@ -86,7 +90,7 @@ struct Texture {
 	uint64_t field_8;
 	uint64_t field_10;
 	uint64_t field_18;
-	void* Notifier;
+	Notifier notifier_base;
 	uint32_t ActualWidth;
 	uint32_t ActualHeight;
 	uint32_t AllocatedWidth;
@@ -119,7 +123,10 @@ struct Texture {
 };
 
 struct RenderTargetManager {
-	std::byte notifier_base[0x20];
+	void* vtbl;
+	void* next;
+	Notifier* prev;
+	uint64_t field_18;
 	Texture* GBuffers[5];
 	Texture* Unk48;
 	Texture* Shadow;

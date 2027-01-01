@@ -116,14 +116,24 @@ static void on_reloaded_effects(reshade::api::effect_runtime* runtime) {
 
 }
 
+static void PushTextures(reshade::api::effect_runtime* runtime) {
 
-
-
-static ID3D11ShaderResourceView1* getSrv(RenderTargetManager* _rtm) {
-	return _rtm->GBuffers[3]->D3D11ShaderResourceView;
 }
-char address[32];
-void* add = nullptr;
+
+//See https://reshade.me/forum/addons-discussion/8442-providing-game-data-to-reshade?start=0#44674
+static void on_begin_effects(reshade::api::effect_runtime* runtime, reshade::api::command_list* cmd_list, reshade::api::resource_view rtv, reshade::api::resource_view rtv_srgb) {
+
+	if (rtm != nullptr) {
+		//Content mask
+		reshade::api::resource_view content_mask = { reinterpret_cast<uintptr_t>(rtm->GBuffers[3]->D3D11ShaderResourceView) };
+		runtime->update_texture_bindings("FFXIV_CONTENT_MASK", content_mask, reshade::api::resource_view{ 0 });
+		//Worldspace normals
+		reshade::api::resource_view worldspace_norm = { reinterpret_cast<uintptr_t>(rtm->GBuffers[0]->D3D11ShaderResourceView) };
+		runtime->update_texture_bindings("FFXIV_WORLDSPACE_NORM", worldspace_norm, reshade::api::resource_view{ 0 });
+	}
+
+}
+
 
 static void draw_settings_overlay(effect_runtime* runtime)
 {
@@ -132,7 +142,6 @@ static void draw_settings_overlay(effect_runtime* runtime)
 	}
 	ImGui::Text("RTM: %p", rtm);
 	ImGui::Text("Tex: %p", rtm->GBuffers[3]);
-	ImGui::Text("SRV: %p", getSrv(rtm));
 	ImGui::Text("Game address: %p", utils::loaded_module(g_hGameInstance).address());
 	if (ImGui::Button("Confirm")) {
 		rtm = *GetRtm();
@@ -150,8 +159,9 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD fdwReason, LPVOID)
 	case DLL_PROCESS_ATTACH:
 		if (!reshade::register_addon(hModule))
 			return FALSE;
+		rtm = *GetRtm();
 		reshade::register_overlay(nullptr, draw_settings_overlay);
-		//reshade::register_event<reshade::addon_event::reshade_present>(on_present);
+		reshade::register_event<reshade::addon_event::reshade_begin_effects>(on_begin_effects);
 		break;
 	case DLL_PROCESS_DETACH:
 		reshade::unregister_overlay(nullptr, draw_settings_overlay);
